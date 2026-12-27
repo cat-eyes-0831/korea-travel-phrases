@@ -43,12 +43,38 @@ function makeCard(p){
   fav.type = "button"; fav.textContent = favorites.has(p.id) ? "♥" : "♡"; fav.setAttribute("aria-label","お気に入り");
   fav.addEventListener("click", () => { favorites.has(p.id) ? favorites.delete(p.id) : favorites.add(p.id); saveFavorites(); renderPhrases(); });
   top.append(tag, fav);
-  const jp = document.createElement("p"); jp.className = "jp"; jp.textContent = p.ja;
-  const row = document.createElement("div"); row.className = "kr-row";
-  const ko = document.createElement("p"); ko.className = "kr"; ko.lang = "ko"; ko.textContent = p.ko;
-  const play = document.createElement("button"); play.className = "speak"; play.type = "button"; play.textContent = "▶"; play.setAttribute("aria-label","韓国語の音声を再生"); play.addEventListener("click", () => speak(p));
-  row.append(ko, play); card.append(top, jp, row);
-  if(p.reading){const reading=document.createElement("p");reading.className="pronunciation";reading.textContent="読み方："+p.reading;card.append(reading);}
+  const jp = document.createElement("p");
+jp.className = "jp";
+jp.textContent = p.ja;
+
+card.append(top, jp);
+
+// カタカナの読み方
+if (p.reading) {
+  const reading = document.createElement("p");
+  reading.className = "pronunciation";
+  reading.textContent = "読み方：" + p.reading;
+  card.append(reading);
+}
+
+// 韓国語と音声ボタン
+const row = document.createElement("div");
+row.className = "kr-row";
+
+const ko = document.createElement("p");
+ko.className = "kr";
+ko.lang = "ko";
+ko.textContent = p.ko;
+
+const play = document.createElement("button");
+play.className = "speak";
+play.type = "button";
+play.textContent = "▶";
+play.setAttribute("aria-label", "韓国語の音声を再生");
+play.addEventListener("click", () => speak(p));
+
+row.append(ko, play);
+card.append(row);
   return card;
 }
 function renderPhrases(){
