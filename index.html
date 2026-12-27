@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="韓国旅行で使える日本語・韓国語・音声フレーズ集">
+  <title>韓国旅行フレーズ</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark" aria-hidden="true">안녕</div>
+    <div>
+      <p class="eyebrow">KOREA TRAVEL PHRASES</p>
+      <h1>韓国旅行フレーズ</h1>
+      <p class="sub">伝えたい言葉を、すぐに韓国語で。</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-panel" aria-label="フレーズ検索">
+      <label class="search-label" for="search">フレーズを検索</label>
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="日本語・韓国語で検索" autocomplete="off">
+        <button id="clear-search" class="clear-btn" type="button" aria-label="検索をクリア">×</button>
+      </div>
+      <div id="category-list" class="categories" aria-label="カテゴリー"></div>
+    </section>
+
+    <section class="toolbar">
+      <p id="result-count" class="result-count">フレーズを準備中です</p>
+      <button id="favorites-toggle" class="favorite-filter" type="button" aria-pressed="false">♡ お気に入り</button>
+    </section>
+
+    <section id="phrase-list" class="phrase-list" aria-live="polite">
+      <div class="empty-state">
+        <div class="empty-icon">✈</div>
+        <h2>フレーズを追加していきましょう！</h2>
+        <p>ここに日本語・韓国語・音声のセットが表示されます。<br>使いたい言葉を教えてもらえれば、順番に登録していきます。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>韓国旅行のおともに 🇰🇷</p>
+    <p class="foot-small">オフライン利用には、事前にサイトを開いて読み込みを完了してください。</p>
+  </footer>
+  <script src="./phrases.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
