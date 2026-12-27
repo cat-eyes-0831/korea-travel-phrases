@@ -1,4 +1,4 @@
-const CACHE_NAME = "korean-travel-phrases-v1";
+const CACHE_NAME = "korean-travel-phrases-v2";
 const APP_FILES = ["./","./index.html","./style.css","./phrases.js","./app.js","./manifest.webmanifest","./icons/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
